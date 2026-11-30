@@ -8,48 +8,67 @@
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #0f172a;
-      --panel: #ffffff;
+      --bg-light: #eef4ff;
+      --bg-light-bottom: #f8fafc;
+      --bg-dark: #020817;
+      --bg-dark-bottom: #0f172a;
+      --panel-light: #ffffff;
       --panel-dark: #111827;
-      --text: #0f172a;
+      --text-light: #0f172a;
       --text-dark: #e2e8f0;
-      --muted: #475569;
+      --muted-light: #475569;
       --muted-dark: #94a3b8;
-      --accent: #2563eb;
-      --border: rgba(148,163,184,0.4);
+      --accent-light: #2563eb;
+      --accent-dark: #93c5fd;
+      --border-light: #cbd5e1;
+      --border-dark: rgba(148, 163, 184, 0.35);
+
+      --bg: var(--bg-light);
+      --bg-bottom: var(--bg-light-bottom);
+      --panel: var(--panel-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --border: var(--border-light);
     }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --bg-bottom: var(--bg-dark-bottom);
+        --panel: var(--panel-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --border: var(--border-dark);
+      }
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(180deg, #eef4ff 0%, #f8fafc 100%);
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-bottom) 100%);
       color: var(--text);
       line-height: 1.7;
     }
-    @media (prefers-color-scheme: dark) {
-      body {
-        background: linear-gradient(180deg, #020817 0%, #0f172a 100%);
-        color: var(--text-dark);
-      }
-      .card {
-        background: var(--panel-dark);
-        border-color: var(--border);
-      }
-      a { color: #93c5fd; }
-      .muted { color: var(--muted-dark); }
-    }
+
     .container {
       max-width: 960px;
       margin: 0 auto;
       padding: 48px 20px 64px;
     }
+
     .card {
       background: var(--panel);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 18px;
       box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
       padding: 32px clamp(20px, 4vw, 40px);
     }
+
     h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 12px; }
     .meta { margin: 6px 0; }
     .muted { color: var(--muted); }
@@ -76,37 +95,37 @@
       <h2>Part 1: Software &amp; Code Permissions (Apache 2.0 + Boost 1.0 Hybrid)</h2>
 
       <h3>1. Grant of Copyright License</h3>
-      <p>Subject to the terms and conditions of this License, NexGen Corp. and each Contributor hereby grant to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object (compiled binary) form.</p>
+      <p>Subject to the terms and conditions of this License, NexGen Corp. and each Contributor hereby grant to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.</p>
 
       <h3>2. Grant of Patent License</h3>
-      <p>Subject to the terms and conditions of this License, NexGen Corp. and each Contributor hereby grant to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work. If You institute patent litigation against any entity alleging that the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License shall terminate as of the date such litigation is filed.</p>
+      <p>Subject to the terms and conditions of this License, NexGen Corp. and each Contributor hereby grant to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work.</p>
 
       <h3>3. Source Code Redistribution</h3>
-      <p>You may reproduce and distribute copies of the Work or Derivative Works in source code form, provided that You retain all copyright, patent, and attribution notices from the Source form of the Work, include a copy of this License, and include the exact text "This product is licensed under the © NexGen Corp. ADPS License v1.0." with a link to <a href="https://adpslicense.nxgcorp.dpdns.org">https://adpslicense.nxgcorp.dpdns.org</a>. You cannot use NexGen Corp. Trademarks.</p>
+      <p>You may reproduce and distribute copies of the Work or Derivative Works in source code form, provided that You retain all copyright, patent, and attribution notices from the Source form of the Work, along with a copy of this License.</p>
 
       <h3>4. Compiled Binary Exemption (Boost 1.0 Clause)</h3>
-      <p>Unlike standard Apache 2.0, the attribution and license-reproduction requirements in Section 3 do not apply to Derivative Works distributed solely in machine-executable (compiled binary/object) form.</p>
+      <p>Unlike standard Apache 2.0, the attribution and license-reproduction requirements in Section 3 do not apply to Derivative Works distributed solely in machine-executable (compiled binary/object) form, provided they do not contain the source code of the Work.</p>
 
       <h2>Part 2: Mandatory Data Protection &amp; Privacy Addendum</h2>
 
       <h3>5. Baseline Privacy Standard (Stricter than Swiss FADP)</h3>
-      <p>Any deployment, hosting, or execution of this Work that processes personal data must enforce technical and organizational protections that exceed the Swiss Federal Act on Data Protection (FADP). Specifically, operators must enforce:</p>
+      <p>Any deployment, hosting, or execution of this Work that processes personal data must enforce technical and organizational protections that exceed the Swiss Federal Act on Data Protection (FADP), including:</p>
       <ul>
-        <li>Zero-Knowledge &amp; End-to-End Encryption: Personal data must be encrypted at rest and in transit using strong cryptographic standards, ensuring operators cannot access plaintext user data without explicit cryptographic keys held solely by the data subject.</li>
-        <li>Strict Data Minimization &amp; Purpose Limitation: No personal data, telemetry, or metadata may be collected, logged, or retained beyond what is strictly necessary for the immediate execution of the user-requested function.</li>
+        <li>Zero-Knowledge &amp; End-to-End Encryption: Personal data must be encrypted at rest and in transit using strong cryptographic standards, ensuring operators cannot access plaintext user data.</li>
+        <li>Strict Data Minimization &amp; Purpose Limitation: No personal data, telemetry, or metadata may be collected, logged, or retained beyond what is strictly necessary for the immediate execution of the Work.</li>
         <li>Prohibition on Unauthorized Data Brokering: Personal data processed by this Work shall never be sold, rented, monetized, or shared with third-party data brokers or advertising networks.</li>
       </ul>
 
       <h3>6. Local &amp; Jurisdictional Compliance</h3>
-      <p>In addition to Section 5, any entity deploying or operating this Work must fully comply with all applicable data protection and privacy laws in their current geographic zone, region, or country (including, where applicable, GDPR, CCPA/CPRA, local data residency mandates, and national privacy statutes). Where local law and Section 5 conflict, the stricter privacy protection shall apply to the maximum extent permitted by law.</p>
+      <p>In addition to Section 5, any entity deploying or operating this Work must fully comply with all applicable data protection and privacy laws in their current geographic zone, region, or country of operation, regardless of whether those laws are weaker or stronger than the FADP baseline.</p>
 
       <h2>Part 3: Disclaimer &amp; Liability</h2>
 
       <h3>7. Disclaimer of Warranty</h3>
-      <p>UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING, NEXGEN CORP. AND ALL CONTRIBUTORS PROVIDE THE WORK ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.</p>
+      <p>UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING, NEXGEN CORP. AND ALL CONTRIBUTORS PROVIDE THE WORK ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.</p>
 
       <h3>8. Limitation of Liability</h3>
-      <p>IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE, UNLESS REQUIRED BY APPLICABLE LAW, SHALL NEXGEN CORP. OR ANY CONTRIBUTOR BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER ARISING AS A RESULT OF THIS LICENSE OR OUT OF THE USE OR INABILITY TO USE THE WORK.</p>
+      <p>IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE, UNLESS REQUIRED BY APPLICABLE LAW, SHALL NEXGEN CORP. OR ANY CONTRIBUTOR BE LIABLE TO YOU FOR DAMAGES ARISING FROM USE OF THE WORK, INCLUDING LOSS OF PROFITS, LOSS OF DATA, BUSINESS INTERRUPTION, OR OTHER COMMERCIAL DAMAGES, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
     </div>
   </main>
 </body>
